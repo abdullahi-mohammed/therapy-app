@@ -1,0 +1,17 @@
+import { resolve } from 'path';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  root: 'src/',
+  envDir: resolve(__dirname),
+  publicDir: resolve(__dirname, 'public'),
+
+  build: {
+    outDir: '../dist',
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'src/index.html'),
+      },
+    },
+  },
+});
