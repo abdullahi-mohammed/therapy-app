@@ -1,13 +1,115 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>therapy-app</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Therapy App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./components/nav/MobileNav.css">
+</head>
+
+<body>
+  <main class="landing-page">
+    <section class="hero-section">
+      <div class="badge">Your Mental Wellness Companion</div>
+      <h1>
+        A Safe Space for Your
+        <span class="hero-emphasis">Mental Wellbeing</span>
+      </h1>
+      <p class="hero-copy">
+        Experience private, accessible mental wellness support through AI-powered conversations,
+        mood tracking, and journaling. Take the first step toward emotional awareness today.
+      </p>
+      <div class="hero-actions">
+        <a href="/dashboard/" class="btn btn-primary">Start Your Journey</a>
+        <a href="/chat" class="btn btn-secondary">Try AI Chat</a>
+      </div>
+      <p class="hero-meta">No signup required | Completely private | Free to use</p>
+    </section>
+
+    <section class="features-section">
+      <header class="section-header">
+        <h2>Everything You Need for Mental Wellness</h2>
+        <p>
+          Our comprehensive toolkit helps you understand, track, and improve your emotional
+          well-being.
+        </p>
+      </header>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>AI Therapy Chat</h3>
+          <p>Express your thoughts in a safe, judgment-free space with empathetic AI support.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📓</div>
+          <h3>Personal Journal</h3>
+          <p>Write and reflect on your experiences with a private digital journal.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Mood Tracking</h3>
+          <p>Monitor your emotional well-being with visual charts and practical insights.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Complete Privacy</h3>
+          <p>All data is stored locally on your device so your privacy is protected.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⏰</div>
+          <h3>24/7 Availability</h3>
+          <p>Access support whenever you need it, day or night.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>Self-Guided Growth</h3>
+          <p>Build emotional awareness at your own pace with personalized guidance.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to Begin Your Wellness Journey?</h2>
+      <p>
+        Join thousands taking control of their mental health with our free, private platform.
+      </p>
+      <a href="/dashboard/" class="btn btn-primary">Get Started Now</a>
+    </section>
+
+    <footer class="landing-footer">
+      <p>
+        <strong>Disclaimer:</strong> This application is designed for emotional awareness and
+        mental wellness support. It is not a substitute for professional mental health treatment
+        or crisis intervention.
+      </p>
+      <p>
+        If you are experiencing a mental health emergency, please contact emergency services or a
+        crisis helpline immediately.
+      </p>
+    </footer>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="/dashboard/" class="mobile-nav__item">
+      <span class="mobile-nav__icon" aria-hidden="true">🏠</span>
+      <span class="mobile-nav__label">Home</span>
+    </a>
+    <a href="/chat" class="mobile-nav__item">
+      <span class="mobile-nav__icon" aria-hidden="true">💬</span>
+      <span class="mobile-nav__label">Chat</span>
+    </a>
+    <a href="/journal" class="mobile-nav__item">
+      <span class="mobile-nav__icon" aria-hidden="true">📖</span>
+      <span class="mobile-nav__label">Journal</span>
+    </a>
+    <a href="/profile" class="mobile-nav__item">
+      <span class="mobile-nav__icon" aria-hidden="true">👤</span>
+      <span class="mobile-nav__label">Profile</span>
+    </a>
+  </nav>
+
+</body>
+
 </html>

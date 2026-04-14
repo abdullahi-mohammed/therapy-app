@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Therapy App</title>
+    <link rel="stylesheet" href="../pages/dashboard/dashboard.css" />
+</head>
+
+<body>
+    <main class="dashboard-page">
+        <div class="dashboard-shell">
+            <header class="page-header">
+                <h1>Welcome Back</h1>
+                <p>How are you feeling today?</p>
+            </header>
+
+            <section class="quick-actions" aria-label="Quick actions">
+                <a href="/chat" class="action-card">
+                    <div class="action-icon action-icon--blue">💬</div>
+                    <div>
+                        <div class="action-title">Chat</div>
+                        <div id="chat-count" class="action-meta">0 sessions</div>
+                    </div>
+                </a>
+
+                <a href="/journal" class="action-card">
+                    <div class="action-icon action-icon--purple">📓</div>
+                    <div>
+                        <div class="action-title">Journal</div>
+                        <div id="journal-count" class="action-meta">0 entries</div>
+                    </div>
+                </a>
+
+                <button id="open-mood-modal" class="action-card action-card--button" type="button">
+                    <div class="action-icon action-icon--green">➕</div>
+                    <div>
+                        <div class="action-title">Log Mood</div>
+                        <div id="mood-count" class="action-meta">0 logged</div>
+                    </div>
+                </button>
+            </section>
+
+            <section class="card" aria-label="Weekly mood tracking">
+                <div class="card-title-row">
+                    <h2>Weekly Mood Tracking</h2>
+                </div>
+                <div id="chart-empty" class="chart-empty" hidden>
+                    <p>No mood entries yet</p>
+                    <p>Log your first mood to start tracking.</p>
+                </div>
+                <svg id="mood-chart" viewBox="0 0 800 300" role="img" aria-label="Mood intensity chart"></svg>
+            </section>
+
+            <section class="card" aria-label="Recent mood entries">
+                <div class="card-title-row">
+                    <h2>Recent Mood Entries</h2>
+                </div>
+                <div id="recent-moods" class="recent-list"></div>
+                <div id="recent-empty" class="recent-empty" hidden>No mood entries yet.</div>
+            </section>
+        </div>
+    </main>
+
+    <div id="mood-modal" class="modal" hidden>
+        <div class="modal-backdrop" id="close-mood-modal" aria-hidden="true"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mood-modal-title">
+            <h3 id="mood-modal-title">Log Your Mood</h3>
+            <form id="mood-form" class="mood-form">
+                <label>
+                    Mood
+                    <select id="mood-name" required>
+                        <option value="happy">Happy</option>
+                        <option value="calm">Calm</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="anxious">Anxious</option>
+                        <option value="sad">Sad</option>
+                    </select>
+                </label>
+
+                <label>
+                    Emoji
+                    <select id="mood-emoji" required>
+                        <option value="😊">😊</option>
+                        <option value="😌">😌</option>
+                        <option value="😐">😐</option>
+                        <option value="😟">😟</option>
+                        <option value="😔">😔</option>
+                    </select>
+                </label>
+
+                <label>
+                    Intensity (1-10)
+                    <input id="mood-intensity" type="number" min="1" max="10" value="5" required />
+                </label>
+
+                <label>
+                    Notes
+                    <textarea id="mood-notes" rows="3" placeholder="Optional"></textarea>
+                </label>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-mood" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Mood</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="/dashboard/" class="mobile-nav__item">
+            <span class="mobile-nav__icon" aria-hidden="true">🏠</span>
+            <span class="mobile-nav__label">Home</span>
+        </a>
+        <a href="/chat" class="mobile-nav__item">
+            <span class="mobile-nav__icon" aria-hidden="true">💬</span>
+            <span class="mobile-nav__label">Chat</span>
+        </a>
+        <a href="/journal" class="mobile-nav__item">
+            <span class="mobile-nav__icon" aria-hidden="true">📖</span>
+            <span class="mobile-nav__label">Journal</span>
+        </a>
+        <a href="/profile" class="mobile-nav__item">
+            <span class="mobile-nav__icon" aria-hidden="true">👤</span>
+            <span class="mobile-nav__label">Profile</span>
+        </a>
+    </nav>
+
+    <script type="module" src="../pages/dashboard/dashboard.js"></script>
+</body>
+
+</html>

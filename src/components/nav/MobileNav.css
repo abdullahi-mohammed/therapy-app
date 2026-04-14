@@ -1,0 +1,47 @@
+.mobile-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 4rem;
+  background: #fff;
+  border-top: 1px solid #e5e7eb;
+  box-shadow: 0 -6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.mobile-nav__item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  text-decoration: none;
+  color: #6b7280;
+  transition: color 0.2s ease;
+}
+
+.mobile-nav__item:hover,
+.mobile-nav__item:focus-visible {
+  color: #374151;
+}
+
+.mobile-nav__icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.mobile-nav__label {
+  font-size: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .mobile-nav {
+    display: none;
+  }
+}
