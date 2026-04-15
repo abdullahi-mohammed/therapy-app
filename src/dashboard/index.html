@@ -5,7 +5,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard | Therapy App</title>
-    <link rel="stylesheet" href="../pages/dashboard/dashboard.css" />
+    <link rel="stylesheet" href="./dashboard.css" />
+    <link rel="stylesheet" href="../components/weatherWidget/weatherWidget.css" />
 </head>
 
 <body>
@@ -17,21 +18,7 @@
             </header>
 
             <section class="quick-actions" aria-label="Quick actions">
-                <a href="/chat" class="action-card">
-                    <div class="action-icon action-icon--blue">💬</div>
-                    <div>
-                        <div class="action-title">Chat</div>
-                        <div id="chat-count" class="action-meta">0 sessions</div>
-                    </div>
-                </a>
 
-                <a href="/journal" class="action-card">
-                    <div class="action-icon action-icon--purple">📓</div>
-                    <div>
-                        <div class="action-title">Journal</div>
-                        <div id="journal-count" class="action-meta">0 entries</div>
-                    </div>
-                </a>
 
                 <button id="open-mood-modal" class="action-card action-card--button" type="button">
                     <div class="action-icon action-icon--green">➕</div>
@@ -40,6 +27,69 @@
                         <div id="mood-count" class="action-meta">0 logged</div>
                     </div>
                 </button>
+            </section>
+            <section></section>
+            <section class="card" aria-label="Weather and mood">
+                <div class="card-title-row">
+                    <h2>Weather & Mood</h2>
+                </div>
+                <main data-weather-widget>
+                    <header class="weather-widget__header">
+                        <div class="weather-widget__title-group">
+                            <span class="weather-widget__icon">☁️</span>
+                            <h2 class="weather-widget__title">Weather & Mood</h2>
+                        </div>
+                        <button class="weather-widget__refresh" type="button" data-weather-refresh
+                            aria-label="Refresh weather">
+                            <span aria-hidden="true">↻</span>
+                        </button>
+                    </header>
+
+                    <p class="weather-widget__notice" data-weather-notice>
+                        Configure Weather API in Profile → API Settings to see how weather affects your mood.
+                    </p>
+
+                    <!-- <div class="weather-widget__state weather-widget__state--loading" data-weather-loading hidden>
+                        <div class="weather-widget__spinner" aria-hidden="true"></div>
+                        <p>Loading weather...</p>
+                    </div>
+
+                    <div class="weather-widget__state weather-widget__state--error" data-weather-error hidden>
+                        <p class="weather-widget__error-message" data-weather-error-message></p>
+                        <button class="weather-widget__button" type="button" data-weather-retry>Try Again</button>
+                    </div> -->
+
+                    <div class="weather-widget__content" data-weather-content>
+                        <div class="weather-widget__current">
+                            <div class="weather-widget__current-left">
+                                <div class="weather-widget__weather-icon" data-weather-icon aria-hidden="true">☀️</div>
+                                <div>
+                                    <div class="weather-widget__temperature" data-weather-temperature>--°</div>
+                                    <div class="weather-widget__description" data-weather-description></div>
+                                </div>
+                            </div>
+
+                            <div class="weather-widget__location-wrap">
+                                <div class="weather-widget__location" data-weather-location></div>
+                                <div class="weather-widget__feels-like" data-weather-feels-like></div>
+                            </div>
+                        </div>
+
+                        <div class="weather-widget__details">
+                            <div class="weather-widget__detail">
+                                <span class="weather-widget__detail-label">Humidity</span>
+                                <span class="weather-widget__detail-value" data-weather-humidity>--%</span>
+                            </div>
+                            <div class="weather-widget__detail">
+                                <span class="weather-widget__detail-label">Pressure</span>
+                                <span class="weather-widget__detail-value" data-weather-pressure>-- hPa</span>
+                            </div>
+                        </div>
+
+                        <div class="weather-widget__message">
+                            <p data-weather-mood-message></p>
+                        </div>
+                    </div>
             </section>
 
             <section class="card" aria-label="Weekly mood tracking">
@@ -108,26 +158,8 @@
         </div>
     </div>
 
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-        <a href="/dashboard/" class="mobile-nav__item">
-            <span class="mobile-nav__icon" aria-hidden="true">🏠</span>
-            <span class="mobile-nav__label">Home</span>
-        </a>
-        <a href="/chat" class="mobile-nav__item">
-            <span class="mobile-nav__icon" aria-hidden="true">💬</span>
-            <span class="mobile-nav__label">Chat</span>
-        </a>
-        <a href="/journal" class="mobile-nav__item">
-            <span class="mobile-nav__icon" aria-hidden="true">📖</span>
-            <span class="mobile-nav__label">Journal</span>
-        </a>
-        <a href="/profile" class="mobile-nav__item">
-            <span class="mobile-nav__icon" aria-hidden="true">👤</span>
-            <span class="mobile-nav__label">Profile</span>
-        </a>
-    </nav>
-
-    <script type="module" src="../pages/dashboard/dashboard.js"></script>
+    <script defer type="module" src="dashboard.js"></script>
+    <script defer type="module" src="../components/weatherWidget/weatherWidget.js"></script>
 </body>
 
 </html>

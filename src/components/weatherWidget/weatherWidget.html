@@ -1,0 +1,57 @@
+<section class="weather-widget" data-weather-widget>
+    <header class="weather-widget__header">
+        <div class="weather-widget__title-group">
+            <span class="weather-widget__icon" aria-hidden="true">☁️</span>
+            <h2 class="weather-widget__title">Weather & Mood</h2>
+        </div>
+        <button class="weather-widget__refresh" type="button" data-weather-refresh aria-label="Refresh weather">
+            <span aria-hidden="true">↻</span>
+        </button>
+    </header>
+
+    <p class="weather-widget__notice" data-weather-notice>
+        Configure Weather API in Profile → API Settings to see how weather affects your mood.
+    </p>
+
+    <div class="weather-widget__state weather-widget__state--loading" data-weather-loading hidden>
+        <div class="weather-widget__spinner" aria-hidden="true"></div>
+        <p>Loading weather...</p>
+    </div>
+
+    <div class="weather-widget__state weather-widget__state--error" data-weather-error hidden>
+        <p class="weather-widget__error-message" data-weather-error-message></p>
+        <button class="weather-widget__button" type="button" data-weather-retry>Try Again</button>
+    </div>
+
+    <div class="weather-widget__content" data-weather-content>
+        <div class="weather-widget__current">
+            <div class="weather-widget__current-left">
+                <div class="weather-widget__weather-icon" data-weather-icon aria-hidden="true">☀️</div>
+                <div>
+                    <div class="weather-widget__temperature" data-weather-temperature>--°</div>
+                    <div class="weather-widget__description" data-weather-description></div>
+                </div>
+            </div>
+
+            <div class="weather-widget__location-wrap">
+                <div class="weather-widget__location" data-weather-location></div>
+                <div class="weather-widget__feels-like" data-weather-feels-like></div>
+            </div>
+        </div>
+
+        <div class="weather-widget__details">
+            <div class="weather-widget__detail">
+                <span class="weather-widget__detail-label">Humidity</span>
+                <span class="weather-widget__detail-value" data-weather-humidity>--%</span>
+            </div>
+            <div class="weather-widget__detail">
+                <span class="weather-widget__detail-label">Pressure</span>
+                <span class="weather-widget__detail-value" data-weather-pressure>-- hPa</span>
+            </div>
+        </div>
+
+        <div class="weather-widget__message">
+            <p data-weather-mood-message></p>
+        </div>
+    </div>
+</section>

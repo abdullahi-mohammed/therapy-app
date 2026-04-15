@@ -1,3 +1,6 @@
+import { fetchWeatherWithCache } from '../util/weatherService.ts';
+import { initWeatherWidget } from '../components/weatherWidget/weatherWidget.js';
+
 const MOOD_KEY = 'moodEntries';
 const JOURNAL_KEY = 'journalEntries';
 const CHAT_KEY = 'chatSessions';
@@ -37,6 +40,12 @@ function readArray(key) {
 
 function writeArray(key, entries) {
     localStorage.setItem(key, JSON.stringify(entries));
+}
+
+function setTextContent(element, value) {
+    if (element) {
+        element.textContent = value;
+    }
 }
 
 function getMoodEntries() {
@@ -193,9 +202,9 @@ function updateCounts(moodEntries) {
     const journalEntries = readArray(JOURNAL_KEY);
     const chatSessions = readArray(CHAT_KEY);
 
-    ui.chatCount.textContent = `${chatSessions.length} sessions`;
-    ui.journalCount.textContent = `${journalEntries.length} entries`;
-    ui.moodCount.textContent = `${moodEntries.length} logged`;
+    setTextContent(ui.chatCount, `${chatSessions.length} sessions`);
+    setTextContent(ui.journalCount, `${journalEntries.length} entries`);
+    setTextContent(ui.moodCount, `${moodEntries.length} logged`);
 }
 
 function refreshDashboard() {
@@ -258,6 +267,11 @@ window.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !ui.moodModal.hidden) {
         closeMoodModal();
     }
+});
+
+initWeatherWidget(document.querySelector('[data-weather-widget]'), {
+    loadWeather: fetchWeatherWithCache,
+    clearCache: () => localStorage.removeItem('weatherCache'),
 });
 
 refreshDashboard();
